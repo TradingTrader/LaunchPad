@@ -1,0 +1,12 @@
+{
+  "name": "launchpad-express",
+  "env": {
+    "NODE_ENV": { "value": "production" },
+    "VITE_NETWORK": { "value": "mainnet-beta" },
+    "VITE_FEE_WALLET": { "description": "Your Solana wallet address for fees" },
+    "VITE_PLATFORM_FEE": { "value": "0.15" }
+  },
+  "buildCommand": "npm run build",
+  "startCommand": "npm start",
+  "healthCheckPath": "/api/health"
+}

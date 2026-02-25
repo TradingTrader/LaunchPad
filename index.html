@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchPad Express — Launch Your Solana Token in 60 Seconds</title>
+    <meta name="description"
+        content="Create a professional Solana SPL token with landing page, social media kit, and trust certificate in 60 seconds. The fastest token launchpad.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>🚀</text></svg>">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-effects">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🚀</span>
+            <span class="logo-text">LaunchPad <span class="gradient-text">Express</span></span>
+        </div>
+        <div class="header-actions">
+            <div class="network-badge" id="networkBadge">
+                <span class="network-dot"></span>
+                <span id="networkName">Devnet</span>
+            </div>
+            <button class="btn-wallet" id="connectWalletBtn">
+                <span class="wallet-icon">👛</span>
+                <span id="walletBtnText">Connect Wallet</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="hero-content">
+            <div class="hero-badge">⚡ The Fastest Token Launchpad on Solana</div>
+            <h1 class="hero-title">Launch Your Token<br><span class="gradient-text">in 60 Seconds</span></h1>
+            <p class="hero-subtitle">Create a professional SPL token with a landing page, social media kit, and trust
+                certificate. All in one click. No coding required.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value" id="statTime">60s</span>
+                    <span class="stat-label">Launch Time</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">0.15</span>
+                    <span class="stat-label">SOL Fee</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Your Token</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="statLaunched">0</span>
+                    <span class="stat-label">Tokens Launched</span>
+                </div>
+            </div>
+            <button class="btn-primary btn-large" id="startBtn">
+                <span>🚀 Create Your Token Now</span>
+            </button>
+            <div class="hero-features">
+                <div class="feature-chip">✅ SPL Token</div>
+                <div class="feature-chip">✅ Landing Page</div>
+                <div class="feature-chip">✅ Social Kit</div>
+                <div class="feature-chip">✅ Trust Certificate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wizard Section -->
+    <section class="wizard-section hidden" id="wizardSection">
+        <!-- Progress Bar -->
+        <div class="wizard-progress">
+            <div class="progress-step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">Basic Info</div>
+            </div>
+            <div class="progress-line">
+                <div class="progress-line-fill"></div>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">Branding</div>
+            </div>
+            <div class="progress-line">
+                <div class="progress-line-fill"></div>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">Security</div>
+            </div>
+            <div class="progress-line">
+                <div class="progress-line-fill"></div>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-label">Launch!</div>
+            </div>
+        </div>
+
+        <!-- Step 1: Basic Info -->
+        <div class="wizard-step active" id="step1">
+            <div class="step-card">
+                <h2 class="step-title">📋 Token Details</h2>
+                <p class="step-desc">Define the core properties of your token</p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tokenName">Token Name <span class="required">*</span></label>
+                        <input type="text" id="tokenName" placeholder="e.g. Doge Supreme" maxlength="32"
+                            autocomplete="off">
+                        <span class="input-hint">Max 32 characters</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="tokenSymbol">Symbol <span class="required">*</span></label>
+                        <input type="text" id="tokenSymbol" placeholder="e.g. DSUP" maxlength="10" autocomplete="off">
+                        <span class="input-hint">Max 10 characters, uppercase</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="tokenSupply">Total Supply <span class="required">*</span></label>
+                        <input type="number" id="tokenSupply" placeholder="e.g. 1000000000" min="1">
+                        <span class="input-hint">Total number of tokens to create</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="tokenDecimals">Decimals</label>
+                        <input type="number" id="tokenDecimals" value="9" min="0" max="18">
+                        <span class="input-hint">9 is standard for Solana tokens</span>
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button class="btn-secondary" id="backToHero">← Back</button>
+                    <button class="btn-primary" id="nextToStep2">Next Step →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Branding -->
+        <div class="wizard-step" id="step2">
+            <div class="step-card">
+                <h2 class="step-title">🎨 Branding & Links</h2>
+                <p class="step-desc">Make your token stand out from the crowd</p>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="tokenDescription">Description</label>
+                        <textarea id="tokenDescription"
+                            placeholder="Describe your token's purpose, vision, and what makes it unique..."
+                            rows="3"></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Token Logo</label>
+                        <div class="image-upload-area" id="imageUploadArea">
+                            <input type="file" id="tokenImage" accept="image/png,image/jpeg,image/webp,image/gif"
+                                hidden>
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <span class="upload-icon">📸</span>
+                                <span>Click or drag to upload token logo</span>
+                                <span class="upload-hint">PNG, JPG, WebP or GIF • Max 5MB</span>
+                            </div>
+                            <img id="imagePreview" class="image-preview hidden" alt="Token logo preview">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="tokenWebsite">🌐 Website</label>
+                        <input type="url" id="tokenWebsite" placeholder="https://mytoken.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="tokenTwitter">🐦 Twitter / X</label>
+                        <input type="text" id="tokenTwitter" placeholder="@mytoken">
+                    </div>
+                    <div class="form-group">
+                        <label for="tokenTelegram">✈️ Telegram</label>
+                        <input type="text" id="tokenTelegram" placeholder="t.me/mytoken">
+                    </div>
+                    <div class="form-group">
+                        <label for="tokenDiscord">💬 Discord</label>
+                        <input type="text" id="tokenDiscord" placeholder="discord.gg/mytoken">
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button class="btn-secondary" id="backToStep1">← Back</button>
+                    <button class="btn-primary" id="nextToStep3">Next Step →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Security -->
+        <div class="wizard-step" id="step3">
+            <div class="step-card">
+                <h2 class="step-title">🛡️ Security Settings</h2>
+                <p class="step-desc">Build trust with your community by renouncing authorities</p>
+                <div class="security-options">
+                    <div class="security-card">
+                        <div class="security-header">
+                            <div class="security-icon">🔒</div>
+                            <div class="security-info">
+                                <h3>Revoke Mint Authority</h3>
+                                <p>No one can ever mint more tokens. Supply is fixed forever. <strong>Highly
+                                        recommended.</strong></p>
+                            </div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="revokeMint" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="security-card">
+                        <div class="security-header">
+                            <div class="security-icon">❄️</div>
+                            <div class="security-info">
+                                <h3>Revoke Freeze Authority</h3>
+                                <p>No one can freeze token accounts. Full freedom for all holders.</p>
+                            </div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="revokeFreeze" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="trust-preview">
+                    <div class="trust-badge">
+                        <span class="trust-icon">🏆</span>
+                        <span>Your token will receive a <strong>LaunchPad Express Trust Certificate</strong></span>
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button class="btn-secondary" id="backToStep2">← Back</button>
+                    <button class="btn-primary" id="nextToStep4">Next Step →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Review & Launch -->
+        <div class="wizard-step" id="step4">
+            <div class="step-card">
+                <h2 class="step-title">🚀 Review & Launch</h2>
+                <p class="step-desc">Double-check everything before launching</p>
+                <div class="review-grid">
+                    <div class="review-item">
+                        <span class="review-label">Name</span>
+                        <span class="review-value" id="reviewName">—</span>
+                    </div>
+                    <div class="review-item">
+                        <span class="review-label">Symbol</span>
+                        <span class="review-value" id="reviewSymbol">—</span>
+                    </div>
+                    <div class="review-item">
+                        <span class="review-label">Total Supply</span>
+                        <span class="review-value" id="reviewSupply">—</span>
+                    </div>
+                    <div class="review-item">
+                        <span class="review-label">Decimals</span>
+                        <span class="review-value" id="reviewDecimals">—</span>
+                    </div>
+                    <div class="review-item">
+                        <span class="review-label">Mint Authority</span>
+                        <span class="review-value" id="reviewMint">—</span>
+                    </div>
+                    <div class="review-item">
+                        <span class="review-label">Freeze Authority</span>
+                        <span class="review-value" id="reviewFreeze">—</span>
+                    </div>
+                </div>
+                <div class="review-image-preview" id="reviewImagePreview"></div>
+                <div class="fee-display">
+                    <div class="fee-row">
+                        <span>Platform Fee</span>
+                        <span class="fee-amount">0.15 SOL</span>
+                    </div>
+                    <div class="fee-row">
+                        <span>Network Fees (est.)</span>
+                        <span class="fee-amount">~0.01 SOL</span>
+                    </div>
+                    <div class="fee-row fee-total">
+                        <span>Total Estimated</span>
+                        <span class="fee-amount">~0.16 SOL</span>
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button class="btn-secondary" id="backToStep3">← Back</button>
+                    <button class="btn-launch" id="launchBtn">
+                        <span class="launch-rocket">🚀</span>
+                        <span>LAUNCH TOKEN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wallet Selection Modal -->
+    <div class="modal-overlay hidden" id="walletModal">
+        <div class="modal-card wallet-modal-card">
+            <div class="wallet-modal-header">
+                <h2>Connect Wallet</h2>
+                <button class="btn-close" id="closeWalletModal">✕</button>
+            </div>
+            <p class="wallet-modal-desc">Select your preferred Solana wallet</p>
+            <div class="wallet-options" id="walletOptions">
+                <!-- Populated by JS -->
+            </div>
+            <p class="wallet-modal-footer">Need a wallet? We recommend <a href="https://phantom.app/"
+                    target="_blank">Phantom</a></p>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal-overlay hidden" id="launchModal">
+        <div class="modal-card">
+            <div class="launch-progress">
+                <div class="spinner" id="launchSpinner"></div>
+                <h2 id="launchStatus">Launching your token...</h2>
+                <p id="launchSubstatus">Please approve the transaction in your wallet</p>
+                <div class="progress-steps-list" id="progressStepsList">
+                    <div class="progress-item" id="prog-upload">
+                        <span class="prog-icon">⏳</span>
+                        <span>Uploading metadata</span>
+                    </div>
+                    <div class="progress-item" id="prog-create">
+                        <span class="prog-icon">⏳</span>
+                        <span>Creating token mint</span>
+                    </div>
+                    <div class="progress-item" id="prog-metadata">
+                        <span class="prog-icon">⏳</span>
+                        <span>Setting up on-chain metadata</span>
+                    </div>
+                    <div class="progress-item" id="prog-supply">
+                        <span class="prog-icon">⏳</span>
+                        <span>Minting initial supply</span>
+                    </div>
+                    <div class="progress-item" id="prog-security">
+                        <span class="prog-icon">⏳</span>
+                        <span>Configuring security</span>
+                    </div>
+                    <div class="progress-item" id="prog-done">
+                        <span class="prog-icon">⏳</span>
+                        <span>Finalizing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <section class="results-section hidden" id="resultsSection">
+        <div class="results-card">
+            <div class="results-success">
+                <div class="success-emoji">🎉</div>
+                <h2>Token Launched Successfully!</h2>
+                <p>Your token is now live on Solana. Here's everything you need to get started.</p>
+            </div>
+            <div class="token-info-card">
+                <div class="token-header-result">
+                    <img id="resultTokenImage" class="result-token-img" src="" alt="Token">
+                    <div>
+                        <h3 id="resultTokenName">Token Name</h3>
+                        <span class="token-symbol-badge" id="resultTokenSymbol">$SYM</span>
+                    </div>
+                </div>
+                <div class="token-address-box">
+                    <label>Token Mint Address</label>
+                    <div class="address-row">
+                        <code id="resultMintAddress">...</code>
+                        <button class="btn-icon" id="copyAddressBtn" title="Copy address">📋</button>
+                    </div>
+                </div>
+                <div class="token-links-row">
+                    <a id="solscanLink" href="#" target="_blank" class="btn-link">🔍 Solscan</a>
+                    <a id="solanaExplorerLink" href="#" target="_blank" class="btn-link">🌐 Explorer</a>
+                    <a id="resultTradePageLink" href="#" target="_blank" class="btn-link" style="display:none;">💱
+                        Trade</a>
+                    <a id="resultTokenPageLink" href="#" target="_blank" class="btn-link" style="display:none;">📄
+                        Public Page</a>
+                </div>
+            </div>
+
+            <h3 class="downloads-title">📦 Your Launch Kit</h3>
+            <div class="downloads-grid">
+                <div class="download-card">
+                    <div class="download-icon">🌐</div>
+                    <h4>Landing Page</h4>
+                    <p>Professional single-page website for your token</p>
+                    <button class="btn-download" id="downloadLanding">⬇️ Download HTML</button>
+                </div>
+                <div class="download-card">
+                    <div class="download-icon">📱</div>
+                    <h4>Social Media Kit</h4>
+                    <p>X banner, profile pic, and social post images</p>
+                    <button class="btn-download" id="downloadSocialKit">⬇️ Download Kit</button>
+                </div>
+                <div class="download-card">
+                    <div class="download-icon">🏆</div>
+                    <h4>Trust Certificate</h4>
+                    <p>Verified security badge for your community</p>
+                    <button class="btn-download" id="downloadCertificate">⬇️ Download Certificate</button>
+                </div>
+            </div>
+            <button class="btn-primary btn-large" id="createAnotherBtn" style="margin-top:2rem;">
+                🚀 Launch Another Token
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span class="footer-brand">🚀 LaunchPad Express v3.0</span>
+            <span class="footer-tagline">
+                <a href="/discover" style="color:#7c3aed;text-decoration:none;font-weight:600">🔥 Discover Tokens</a>
+                &nbsp;·&nbsp;
+                <a href="/admin" style="color:rgba(240,240,245,.4);text-decoration:none">📊 Admin</a>
+            </span>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

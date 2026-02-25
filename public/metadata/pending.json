@@ -1,0 +1,17 @@
+{
+  "name": "fdf",
+  "symbol": "DFFF",
+  "description": "fdsfs",
+  "image": "http://localhost:3001/uploads/1771989991250-da1b6e02.png",
+  "external_url": "",
+  "properties": {
+    "files": [
+      {
+        "uri": "http://localhost:3001/uploads/1771989991250-da1b6e02.png",
+        "type": "image/png"
+      }
+    ],
+    "category": "fungible"
+  },
+  "attributes": []
+}
